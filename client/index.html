@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <title>Interactive Maps System - Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body, html {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .controls select,
+    .controls input,
+    .controls button {
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .controls button {
+      border: none;
+      background: #0059ff;
+      color: #fff;
+      cursor: pointer;
+    }
+    .controls button:hover {
+      background: #0048cc;
+    }
+    #deleteMarkerBtn {
+      background: #dc3545;
+    }
+    #deleteMarkerBtn:hover {
+      background: #c82333;
+    }
+    .map-container {
+      position: relative;
+      height: calc(100vh - 84px);
+    }
+    #map {
+      height: 100%;
+    }
+    .crosshair {
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      transform: translate(-50%, -50%);
+    }
+    .crosshair::before,
+    .crosshair::after {
+      content: "";
+      position: absolute;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .crosshair::before {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      transform: translateX(-50%);
+    }
+    .crosshair::after {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      transform: translateY(-50%);
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button id="loadMaps">Загрузить карты</button>
+    <select id="mapsSelect"></select>
+    <input type="text" id="renameTitle" placeholder="Новое название выбранной метки" disabled />
+    <button id="renameMarkerBtn" disabled>Переименовать метку</button>
+    <button id="deleteMarkerBtn" disabled>Удалить метку</button>
+  </div>
+  <div class="map-container">
+    <div id="map"></div>
+    <div class="crosshair" aria-hidden="true"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/map.js"></script>
+</body>
+</html>
